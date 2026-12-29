@@ -5,96 +5,126 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fahriza Helga | Portofolio Kreatif & Mixology</title>
   <style>
-    :root { --bg: #030014; --card: rgba(15, 23, 42, 0.72); --border: rgba(56, 189, 248, 0.22); --cyan: #22d3ee; --purple: #a855f7; --text: #f8fafc; --muted: #94a3b8; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
-    a { text-decoration: none; color: inherit; }
-    .glow-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle at 12% 15%, rgba(34, 211, 238, 0.16), transparent 38%), radial-gradient(circle at 88% 82%, rgba(168, 85, 247, 0.16), transparent 42%); }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-    header { position: fixed; top: 16px; left: 0; right: 0; z-index: 100; padding: 0 16px; }
-    nav { max-width: 1120px; margin: 0 auto; background: rgba(10, 15, 35, 0.82); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: 16px; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
-    .brand-logo { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--cyan), var(--purple)); color: #030014; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px; }
-    .gradient-text { background: linear-gradient(135deg, #22d3ee, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .nav-links { display: flex; gap: 28px; font-size: 14px; color: #cbd5e1; }
-    .nav-links a:hover { color: var(--cyan); }
-    .btn-primary { background: linear-gradient(135deg, #06b6d4, #6366f1); color: #fff; font-weight: 600; font-size: 14px; padding: 10px 20px; border-radius: 12px; border: none; cursor: pointer; box-shadow: 0 0 22px rgba(6, 182, 212, 0.4); display: inline-flex; align-items: center; gap: 8px; transition: 0.25s; }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 32px rgba(99, 102, 241, 0.65); }
-    .btn-outline { background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border); color: #e2e8f0; font-weight: 600; font-size: 14px; padding: 10px 20px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px; transition: 0.25s; }
-    .btn-outline:hover { border-color: var(--cyan); color: #fff; }
-    .hero { min-height: 100vh; padding: 130px 0 70px; display: flex; align-items: center; }
-    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; }
-    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--cyan); background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.3); margin-bottom: 18px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); }
-    .hero h1 { font-size: clamp(36px, 5vw, 58px); font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
-    .hero-role { font-size: 18px; font-weight: 600; color: #e2e8f0; margin-bottom: 16px; }
-    .hero-desc { color: var(--muted); font-size: 15px; margin-bottom: 24px; max-width: 600px; }
-    .ig-badges { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
-    .ig-pill { background: var(--card); border: 1px solid var(--border); padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; transition: 0.25s; }
-    .ig-pill:hover { border-color: var(--cyan); }
-    .ig-pill span { color: var(--cyan); font-weight: 400; }
-    .ig-pill.purple span { color: #c084fc; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
-    .profile-card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 24px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 35px rgba(34, 211, 238, 0.12); }
-    .avatar-box { border-radius: 18px; padding: 28px 20px; text-align: center; background: linear-gradient(145deg, rgba(34, 211, 238, 0.14), rgba(168, 85, 247, 0.16)); border: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 18px; }
-    .avatar-circle { width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 14px; background: linear-gradient(135deg, var(--cyan), var(--purple)); display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 900; color: #030014; box-shadow: 0 0 25px rgba(34, 211, 238, 0.45); }
-    .skill-mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .skill-mini { background: rgba(3, 0, 20, 0.6); border: 1px solid rgba(148, 163, 184, 0.15); padding: 10px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; text-align: center; }
-    section { padding: 80px 0; }
-    .sec-head { text-align: center; max-width: 640px; margin: 0 auto 48px; }
-    .sec-tag { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--cyan); }
-    .sec-head h2 { font-size: 34px; font-weight: 800; margin: 8px 0 12px; }
-    .sec-head p { color: var(--muted); font-size: 15px; }
-    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .card { background: var(--card); border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 20px; padding: 24px; transition: 0.3s; }
-    .card:hover { border-color: var(--cyan); transform: translateY(-4px); }
-    .card h3 { font-size: 18px; margin-bottom: 8px; color: #fff; }
-    .card p { font-size: 14px; color: var(--muted); }
-    .chip { display: inline-block; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(34, 211, 238, 0.14); color: var(--cyan); margin-bottom: 12px; }
-    .chip.purple { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; }
-    .tabs { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 36px; }
-    .tab-btn { background: var(--card); border: 1px solid rgba(148, 163, 184, 0.2); color: #cbd5e1; padding: 10px 22px; border-radius: 12px; font-weight: 600; font-size: 14px; cursor: pointer; }
-    .tab-btn.active { border-color: var(--cyan); color: #fff; background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(168, 85, 247, 0.22)); }
-    .hidden { display: none; }
-    .timeline { max-width: 780px; margin: 0 auto; border-left: 2px solid rgba(34, 211, 238, 0.35); padding-left: 28px; display: flex; flex-direction: column; gap: 24px; }
-    .tl-item { position: relative; }
-    .tl-dot { position: absolute; left: -37px; top: 22px; width: 14px; height: 14px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
-    .contact-box { background: var(--card); border: 1px solid var(--border); border-radius: 26px; padding: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
-    .contact-item { display: block; background: rgba(3, 0, 20, 0.55); border: 1px solid rgba(148, 163, 184, 0.15); padding: 14px 18px; border-radius: 14px; margin-bottom: 12px; transition: 0.25s; }
-    .contact-item:hover { border-color: var(--cyan); }
-    .contact-item small { display: block; color: var(--muted); font-size: 12px; }
-    .contact-item strong { font-size: 15px; color: #fff; }
-    input, select, textarea { width: 100%; padding: 12px 14px; border-radius: 12px; margin-top: 6px; margin-bottom: 14px; background: rgba(3, 0, 20, 0.8); border: 1px solid rgba(148, 163, 184, 0.25); color: #fff; font-size: 14px; font-family: inherit; }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--cyan); }
-    footer { text-align: center; padding: 32px 16px; border-top: 1px solid rgba(148, 163, 184, 0.12); color: var(--muted); font-size: 13px; }
-    @media (max-width: 860px) { .hero-grid, .contact-box { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    :root{--bg:#030014;--card:rgba(15,23,42,.75);--border:rgba(56,189,248,.22);--cyan:#22d3ee;--purple:#a855f7;--text:#f8fafc;--muted:#94a3b8}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    .glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 12% 15%,rgba(34,211,238,.16),transparent 38%),radial-gradient(circle at 88% 82%,rgba(168,85,247,.16),transparent 42%)}
+    .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+    header{position:fixed;top:14px;left:0;right:0;z-index:99;padding:0 16px}
+    nav{max-width:1100px;margin:0 auto;background:rgba(10,15,35,.85);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:16px;padding:12px 22px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+    .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#030014;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px}
+    .grad{background:linear-gradient(135deg,#22d3ee,#818cf8,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .links{display:flex;gap:24px;font-size:14px;color:#cbd5e1}
+    .links a:hover{color:var(--cyan)}
+    .btn{background:linear-gradient(135deg,#06b6d4,#6366f1);color:#fff;font-weight:600;font-size:14px;padding:10px 20px;border-radius:12px;border:none;cursor:pointer;box-shadow:0 0 20px rgba(6,182,212,.4);display:inline-flex;align-items:center;gap:8px;transition:.2s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(99,102,241,.65)}
+    .btn-out{background:var(--card);border:1px solid var(--border);color:#e2e8f0;font-weight:600;font-size:14px;padding:10px 20px;border-radius:12px;display:inline-flex;align-items:center;gap:8px;transition:.2s}
+    .btn-out:hover{border-color:var(--cyan);color:#fff}
+    .hero{min-height:100vh;padding:125px 0 60px;display:flex;align-items:center}
+    .h-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:42px;align-items:center}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;color:var(--cyan);background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);margin-bottom:16px}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+    h1{font-size:clamp(34px,5vw,56px);font-weight:800;line-height:1.15;margin-bottom:14px}
+    .role{font-size:17px;font-weight:600;color:#e2e8f0;margin-bottom:14px}
+    .desc{color:var(--muted);font-size:15px;margin-bottom:22px}
+    .pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+    .pill{background:var(--card);border:1px solid var(--border);padding:8px 14px;border-radius:12px;font-size:13px;font-weight:600;transition:.2s}
+    .pill:hover{border-color:var(--cyan)}
+    .pill span{color:var(--cyan);font-weight:400}
+    .pill.p span{color:#c084fc}
+    .acts{display:flex;flex-wrap:wrap;gap:12px}
+    .p-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+    .av-box{border-radius:18px;padding:26px 18px;text-align:center;background:linear-gradient(145deg,rgba(34,211,238,.14),rgba(168,85,247,.16));border:1px solid rgba(255,255,255,.08);margin-bottom:16px}
+    .av{width:90px;height:90px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(135deg,var(--cyan),var(--purple));display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#030014}
+    .m-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .m-item{background:rgba(3,0,20,.6);border:1px solid rgba(148,163,184,.15);padding:10px;border-radius:12px;font-size:12px;font-weight:600;text-align:center}
+    section{padding:75px 0}
+    .s-head{text-align:center;max-width:620px;margin:0 auto 42px}
+    .s-tag{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cyan)}
+    .s-head h2{font-size:32px;font-weight:800;margin:6px 0 10px}
+    .s-head p{color:var(--muted);font-size:14px}
+    .g-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+    .g-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+    .g-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+    .card{background:var(--card);border:1px solid rgba(148,163,184,.15);border-radius:18px;padding:22px;transition:.25s}
+    .card:hover{border-color:var(--cyan);transform:translateY(-4px)}
+    .card h3{font-size:17px;margin-bottom:8px;color:#fff}
+    .card p{font-size:13.5px;color:var(--muted)}
+    .chip{display:inline-block;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(34,211,238,.14);color:var(--cyan);margin-bottom:10px}
+    .chip.p{background:rgba(168,85,247,.16);color:#d8b4fe}
+    .tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+    .t-btn{background:var(--card);border:1px solid rgba(148,163,184,.2);color:#cbd5e1;padding:10px 20px;border-radius:12px;font-weight:600;font-size:14px;cursor:pointer}
+    .t-btn.active{border-color:var(--cyan);color:#fff;background:linear-gradient(135deg,rgba(34,211,238,.25),rgba(168,85,247,.25))}
+    .hidden{display:none}
+    .tl{max-width:760px;margin:0 auto;border-left:2px solid rgba(34,211,238,.35);padding-left:26px;display:flex;flex-direction:column;gap:20px}
+    .tl-i{position:relative}
+    .tl-d{position:absolute;left:-34px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+    .c-box{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+    .c-item{display:block;background:rgba(3,0,20,.6);border:1px solid rgba(148,163,184,.15);padding:13px 16px;border-radius:14px;margin-bottom:10px;transition:.2s}
+    .c-item:hover{border-color:var(--cyan)}
+    .c-item small{display:block;color:var(--muted);font-size:12px}
+    .c-item strong{font-size:14.5px;color:#fff}
+    input,select,textarea{width:100%;padding:11px 14px;border-radius:12px;margin:6px 0 14px;background:rgba(3,0,20,.85);border:1px solid rgba(148,163,184,.25);color:#fff;font-size:14px;font-family:inherit}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan)}
+    footer{text-align:center;padding:28px 16px;border-top:1px solid rgba(148,163,184,.12);color:var(--muted);font-size:13px}
+    @media(max-width:840px){.h-grid,.c-box{grid-template-columns:1fr}.links{display:none}}
   </style>
 </head>
 <body>
-  <div class="glow-bg"></div>
+  <div class="glow"></div>
   <header>
     <nav>
-      <a href="#beranda" class="brand"><span class="brand-logo">FH</span><span class="gradient-text">Fahriza Helga</span></a>
-      <div class="nav-links">
+      <a href="#beranda" class="brand"><span class="logo">FH</span><span class="grad">Fahriza Helga</span></a>
+      <div class="links">
         <a href="#beranda">Beranda</a>
         <a href="#tentang">Tentang</a>
         <a href="#portofolio">Portofolio</a>
         <a href="#pengalaman">Pengalaman</a>
         <a href="#kontak">Kontak</a>
       </div>
-      <a href="https://wa.me." target="_blank" class="btn-primary">Hubungi Saya</a>
+      <a href="https://wa.me." target="_blank" class="btn">Hubungi Saya</a>
     </nav>
   </header>
 
   <section id="beranda" class="hero">
-    <div class="container hero-grid">
+    <div class="wrap h-grid">
       <div>
         <div class="badge"><span class="dot"></span> Open for Projects &amp; Collaboration • USM Semarang</div>
-        <h1>Halo, Saya <br><span class="gradient-text">Fahriza Helga</span></h1>
-        <p class="hero-role">Mixology Barista • Videographer &amp; Content Developer • Photo Production &amp; Social Media Management</p>
-        <p class="hero-desc">Mahasiswa <strong>Universitas Semarang (USM)</strong> yang memadukan seni peracikan minuman (Mixology Barista) dengan produksi visual kreatif (Videografi, Fotografi, Content Development) serta pengelolaan media sosial untuk membangun identitas brand yang berkesan.</p>
-        <div class="ig-badges">
-          <a href="https://instagram.com/riza.apta" target="_blank" class="ig-pill">@riza.apta <span>(Owner)</span></a>
+        <h1>Halo, Saya <br><span class="grad">Fahriza Helga</span></h1>
+        <p class="role">Mixology Barista • Videographer &amp; Content Developer • Photo Production &amp; Social Media Management</p>
+        <p class="desc">Mahasiswa <strong>Universitas Semarang (USM)</strong> yang memadukan seni peracikan minuman (Mixology Barista) dengan produksi visual kreatif (Videografi, Fotografi, Content Development) serta pengelolaan media sosial untuk membangun identitas brand yang berkesan.</p>
+        <div class="pills">
+          <a href="https://instagram.com/riza.apta" target="_blank" class="pill">@riza.apta <span>(Owner)</span></a>
+          <a href="https://instagram.com/telusuri.creative" target="_blank" class="pill p">@telusuri.creative <span>(Creator Development)</span></a>
+        </div>
+        <div class="acts">
+          <a href="#portofolio" class="btn">Jelajahi Karya →</a>
+          <a href="https://wa.me." target="_blank" class="btn-out">Chat WhatsApp</a>
+        </div>
+      </div>
+      <div class="p-card">
+        <div class="av-box">
+          <div class="av">FH</div>
+          <h3 style="font-size:20px;margin-bottom:4px">Fahriza Helga</h3>
+          <p style="font-size:13px;color:var(--cyan)">Universitas Semarang (USM)</p>
+          <p style="font-size:12px;color:var(--muted)">Semarang, Jawa Tengah</p>
+        </div>
+        <div class="m-grid">
+          <div class="m-item">🍹 Mixology Barista</div>
+          <div class="m-item">🎬 Videographer</div>
+          <div class="m-item">📸 Photo Production</div>
+          <div class="m-item">📱 Social Media Mgmt</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tentang">
+    <div class="wrap">
+      <div class="s-head">
+        <span class="s-tag">Profil &amp; Spesialisasi</span>
+        <h2>Tentang <span class="grad">Saya</span></h2>
+        <p>Menggabungkan ketelitian meracik rasa di balik bar dengan strategi visual dan pengelolaan konten digital modern untuk membantu brand tampil menonjol.</p>

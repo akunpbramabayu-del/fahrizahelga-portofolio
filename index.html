@@ -101,6 +101,9 @@ h1 span span{animation:alun 3.2s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes gambar{0%{stroke-dashoffset:1}35%,100%{stroke-dashoffset:0}}
 @keyframes putar{to{rotate:360deg}}
 @media(max-width:850px){#about .tentang{grid-template-columns:1fr;gap:80px}#about .tentang p{padding-left:18px}}
+ 
+@media(pointer:coarse),(max-width:850px){section.isi{clip-path:none!important;will-change:auto}nav{animation:none}#sorot{display:none}}
+body.mengetik nav,body.mengetik #atas,body.mengetik #progres{display:none}
 </style></head><body>
 <nav><span id="maskot"><svg viewBox="0 0 64 52" width="52" aria-hidden="true"><path fill="#f6ecdf" d="M20 4h24l5 8h9a5 5 0 015 5v29a5 5 0 01-5 5H6a5 5 0 01-5-5V17a5 5 0 015-5h9z"/><circle cx="32" cy="31" r="14" fill="#22140c"/><circle cx="32" cy="31" r="8" fill="#a9713f"/><circle cx="35" cy="28" r="2.5" fill="#fff"/></svg></span><a href="#home">Home</a><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a></nav>
 <section id="home"><div class="stage"><div class="bulan"></div><svg class="gunung" viewBox="0 0 1200 500" preserveAspectRatio="none"><path fill="#d9c3a8" d="M0 380L230 200L340 240L560 40L690 110L800 80L960 230L1080 190L1200 290V500H0Z"/><path fill="#8d684a" d="M560 40L620 210L520 330L760 500H330L460 250ZM960 230L900 340L1060 500H1200V290L1080 190Z"/><path fill="#140c07" d="M0 410Q250 340 520 405T1200 390V500H0Z"/></svg><h1>TELUSURI<br>CREATIVE</h1><svg class="orang" viewBox="0 0 200 420"><path fill="#22140c" d="M62 230h76l-8 190h-25l-5-130-5 130H70z"/><path fill="#5a3a26" d="M70 92q30-18 60 0q32 14 36 70l8 80-22 6-18-84-4 90H70l-4-90-18 84-22-6 8-80q4-56 36-70z"/><circle cx="100" cy="52" r="34" fill="#22140c"/><path stroke="#c9a86a" stroke-width="5" fill="none" d="M76 92l62 130"/><rect x="128" y="218" width="50" height="34" rx="6" fill="#111"/><circle cx="153" cy="235" r="11" fill="#a9713f"/></svg><div class="rol kiri"></div><div class="rol kanan"></div></div></section>
@@ -143,7 +146,7 @@ const bingkai = q('section.isi'), panggung = document.querySelector('.stage'), s
 // 1. saat scroll: tiap bagian terbuka melebar, bagian pembuka mundur
 function transisi(){
   el('progres').style.transform = `scaleX(${scrollY / (document.body.scrollHeight - innerHeight)})`;
-  if (diam) return;
+  if (diam || matchMedia('(pointer: coarse), (max-width: 850px)').matches) return;
   bingkai.forEach(b => {
     const p = Math.max(0, Math.min(1, 1 - b.getBoundingClientRect().top / innerHeight));
     b.style.clipPath = p < 1 ? `inset(0 ${(1-p)*14}% 0 ${(1-p)*14}% round ${(1-p)*90+10}px)` : 'none';
@@ -233,5 +236,10 @@ addEventListener('scroll', () => {
 // kalimat Tentang Kami menyala kata demi kata
 const kalimat = document.querySelector('#about .tentang p');
 kalimat.innerHTML = kalimat.textContent.trim().split(/\s+/).map((w, i) => `<span style="transition-delay:${i*.09}s">${w}</span>`).join(' ');
+</script>
+<script>
+// saat mengetik, sembunyikan menu dan tombol melayang
+document.addEventListener('focusin', e => e.target.matches('input, textarea') && document.body.classList.add('mengetik'));
+document.addEventListener('focusout', () => document.body.classList.remove('mengetik'));
 </script>
 </body></html>
